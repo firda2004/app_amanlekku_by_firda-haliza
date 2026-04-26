@@ -1,0 +1,56 @@
+name: app_firda
+description: "Skripsi Firda • Dashboard Skrining DASS-21 + OLR"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  universal_io: ^2.2.2
+  path_provider: ^2.1.4
+  open_filex: ^4.5.0
+  media_store_plus: ^0.1.3
+  file_saver: any
+
+  # Fonts (biar UI langsung estetik & profesional)
+  google_fonts: ^6.2.1
+
+  # Charts (pie/bar)
+  fl_chart: ^0.69.0
+
+  # Save data as CSV (Excel-friendly)
+  csv: ^6.0.0
+ 
+
+  # Share/export file (Android/iOS/Windows/macOS)
+  share_plus: ^10.0.2
+
+  # PDF report export
+  pdf: ^3.11.3
+  printing: ^5.13.4
+
+  # Web download helper (kalau run di Chrome/Edge)
+  universal_html: ^2.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # Model OLR hasil training python
+    - assets/model_params.json
+
+    # Dataset mentah awal (yang kamu upload sebelumnya) dalam bentuk CSV
+    # Nanti akan digabung dengan data baru dari pengguna (tanpa nama)
+    - assets/data/CLEANINGDATA.csv
+    - assets/fonts/Inter-Regular.ttf
+    - assets/fonts/Inter-SemiBold.ttf
+    - assets/fonts/Inter-Bold.ttf

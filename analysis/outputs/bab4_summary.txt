@@ -1,0 +1,32 @@
+BAB 4 — EVALUASI MODEL (OLR)
+============================================================
+Jumlah responden: 498
+
+A. Korelasi Spearman X (Tekanan Ekonomi) vs Skor DASS-21 (x2)
+- Depresi:   rho=0.621, p=1.57e-54
+- Kecemasan: rho=0.661, p=5.59e-64
+- Stres:     rho=0.624, p=5.40e-55
+
+B. Metrik Evaluasi (split 80/20, stratified)
+Catatan awam:
+- Accuracy: berapa % prediksi tepat persis.
+- Macro Precision/Recall/F1: adil untuk semua kelas (Normal..Sangat Berat).
+- MAE: rata-rata meleset berapa tingkat (ordinal).
+- QWK: kesepakatan ordinal (lebih tinggi = lebih baik).
+- Baseline majority: akurasi kalau cuma nebak kelas terbanyak.
+
+Domain     |     Acc | P_macro | R_macro |      F1 |   MAE |   QWK | BaseAcc
+----------------------------------------------------------------------------
+Depresi    |   49.0% |   19.7% |   36.3% |   25.5% |  0.92 |  0.63 |   38.0%
+Kecemasan  |   60.0% |   19.3% |   28.0% |   22.9% |  0.86 |  0.47 |   56.0%
+Stres      |   46.0% |   17.7% |   31.6% |   22.7% |  0.99 |  0.50 |   35.0%
+
+C. Parameter OLR (untuk interpretasi)
+- Depresi: beta=1.021, OR=2.77 (CI95% 2.35–3.27), p=3.86e-34
+- Kecemasan: beta=1.071, OR=2.92 (CI95% 2.43–3.50), p=1.34e-30
+- Stres: beta=1.021, OR=2.77 (CI95% 2.35–3.28), p=1.28e-32
+
+Catatan penting:
+- Model OLR hanya memakai X (Tekanan Ekonomi) → estimasi risiko populasi, bukan diagnosis individu.
+- Untuk data ordinal, MAE & QWK membantu menilai apakah model meleset dekat atau jauh.
+- Bandingkan accuracy dengan BaseAcc agar terlihat model lebih baik dari tebak kelas terbanyak.
